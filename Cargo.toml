@@ -1,0 +1,28 @@
+[package]
+name = "kazbo-remote"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+high-bandwidth = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+str0m = { version = "0.26", default-features = false, features = ["rust-crypto"] }
+rand = "0.9"
+httparse = "1"
+windows-sys = { version = "0.61", features = ["Win32_UI_Input_KeyboardAndMouse","Win32_UI_WindowsAndMessaging","Win32_System_LibraryLoader","Win32_Graphics_Gdi","Win32_NetworkManagement_IpHelper","Win32_NetworkManagement_Ndis","Win32_Networking_WinSock","Win32_System_JobObjects","Win32_Security","Win32_System_Threading","Win32_System_RemoteDesktop"] }
+mio = { version = "1.2.6", features = ["os-poll", "net"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[dev-dependencies]
+tempfile = "3"
+
+
+[profile.tuned]
+inherits = "dev"

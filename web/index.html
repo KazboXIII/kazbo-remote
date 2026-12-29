@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Kazbo Remote</title>
+  <link rel="stylesheet" href="/viewer.css">
+  <script defer src="/viewer.js"></script>
+</head>
+<body>
+  <header>
+    <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V5h20M28 9v18H8M10 21 22 9m-9 0h9v9"/></svg>Kazbo Remote</strong>
+    <span id="state" role="status">Offline</span>
+    <button id="stop" disabled>Stop</button>
+  </header>
+  <main>
+    <form id="pair" autocomplete="off">
+      <svg class="devices" viewBox="0 0 136 66" aria-hidden="true">
+        <path d="M6 46V14h46v32M1 47h56l-4 4H5Z"/>
+        <path stroke-dasharray="2 5" d="M59 30h15"/>
+        <rect x="81" y="9" width="53" height="37" rx="4"/>
+        <path d="M107 46v9m-11 0h22"/>
+        <path fill="currentColor" stroke="none" d="M100 20h7v7h-7zm9 0h7v7h-7zm-9 9h7v7h-7zm9 0h7v7h-7z"/>
+      </svg>
+      <h1>Connect to your PC</h1>
+      <p>Enter the code shown on Windows, then choose <b>Allow</b> on the PC.</p>
+      <label for="code">Pairing code</label>
+      <input id="code" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" spellcheck="false" autocomplete="off" placeholder="8 digits">
+      <button id="connect">Request access <span aria-hidden="true">→</span></button>
+      <p id="notice" role="alert"></p>
+      <small>Tailscale only · Approval required every session</small>
+    </form>
+    <div id="stage" hidden>
+      <video autoplay muted playsinline disablepictureinpicture id="screen" tabindex="0" aria-label="Remote desktop. Press Control Option Escape to release input."></video>
+    </div>
+  </main>
+  <footer hidden>
+    <span id="hint"></span>
+    <button id="release">Release input</button>
+    <select id="scale" aria-label="Display scale">
+      <option value="fit">Fit screen</option>
+      <option value="native">Actual pixels</option>
+    </select>
+    <button id="full">Fullscreen</button>
+    <button id="stats" aria-expanded="false" aria-controls="metrics">Stats</button>
+    <output id="metrics" hidden></output>
+  </footer>
+</body>
+</html>
+
